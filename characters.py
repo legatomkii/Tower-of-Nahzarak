@@ -3,20 +3,26 @@ from healthbars import HealthBar
 
 #creates class for both the player and enemies
 class Character:
-    def __init__(self, name: str, health: int, damage: int):
+    def __init__(self, name: str, health: int, damage: int, accuracy: int, dodge: int):
         self.name = name
         self.health = health
         self.health_max = health
         self.damage = damage
         self.weapon = fists
+        self.accuracy = accuracy
+        self.dodge = dodge
 
     #function for attacking for all characters
     def attack(self, target):
-        target.health -= self.weapon.damage
-        target.health = max(target.health, 0)
-        target.health_bar.update()
-        print(f"{self.name} attacks {target.name} with their {self.weapon.name} for {self.weapon.damage} damage!")
-
+        hit_chance = self.accuracy + random.randint(1, 10)
+        dodge_chance = target.dodge + random.randint(1, 10)
+        if hit_chance > dodge_chance:
+            target.health -= self.weapon.damage
+            target.health = max(target.health, 0)
+            target.health_bar.update()
+            print(f"{self.name} attacks {target.name} with their {self.weapon.name} and hits for {self.weapon.damage} damage!")
+        else:
+            print(f"{self.name} attacks {target.name} with their {self.weapon.name} but misses!")
 #creates the player character
 class Hero(Character):
     def __init__(self, name: str, health: int):

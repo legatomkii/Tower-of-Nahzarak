@@ -48,8 +48,19 @@ def commands():
     go [direction]
     get [item]
     use [object]
-    attack [enemy]
     look around
+    ''')
+
+#combat menu
+def combat_menu():
+    print('''
+    ==========
+    Commands:
+    attack
+    look around
+    use [item]
+    equip [weapon]
+    run [direction]
     ''')
 
 #pickup items
@@ -65,11 +76,21 @@ def random_encounter():
     encounter_chance = random.randint(1, 100)
     #encounter percentage chance
     if encounter_chance <= 20:  # 20% chance of encounter
-        enemies = ["Test Wraith"]
+        enemies = ["Test Wraith", "Test Goblin"]
         #enemy weighting for random chance - if items for completing the game are required, this should increase
         enemy = random.choice(enemies)
         print(f"A wild {enemy} appears!")
         # Handle enemy encounter logic here
+        combat(self, enemy)
+    else:
+        continue
+
+#handling combat logic
+def combat(self, target):
+    action = input("> ")
+    action = action.split(" ", 1)
+    if action == "attack":
+        # Handle attack logic here
         pass
 
 #main game loop
@@ -98,19 +119,16 @@ while True:
             print("You can't go that way.")
 
     #handling pickup and interaction of items
+    clear_terminal()
     elif action[0] == "get":
         if action[1] == rooms[current_room]["item"]:
             print(f"You pick up a {action[1]}.")
             inventory.append(action[1])
             rooms[current_room]["item"] = None
         else:
-            print(f"You don't see a {action[1]} here.")
-    
-    #handling combat attacks
-    elif action == "attack":
-        # Handle attack logic here
-        pass
+            print(f"You don't see a {action[1]} here."
 
+    #handling look around command logic
     elif action[0] == "look" and action[1] == "around":
         if current_room in rooms and "description" in rooms[current_room]:
             print(rooms[current_room]["description"])
